@@ -1,0 +1,154 @@
+/* ---------- Generic panel ---------- */
+.panel {
+  background: var(--panel-000);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.panel-title { font-size: var(--step-0); font-weight: 600; }
+.panel-sub { font-size: var(--step--1); color: var(--text-200); margin-top: 2px; }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-4); }
+
+/* ---------- KPI card ---------- */
+.kpi-card {
+  background: var(--panel-000);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+
+.kpi-label {
+  font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-200);
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta { font-size: var(--step--1); font-family: var(--font-mono); }
+.kpi-delta.up { color: var(--coral); }
+.kpi-delta.down { color: var(--teal); }
+.kpi-delta.neutral { color: var(--text-200); }
+
+/* ---------- Signature element: The Retention Wallet card ---------- */
+/* A literal wallet/debit-card metaphor: brass gradient, ledger-mono balance,
+   embossed customer strip, subtle tilt-on-hover — the one bold gesture
+   the rest of the UI stays quiet around. */
+.wallet-card {
+  position: relative;
+  border-radius: 20px;
+  padding: var(--space-6);
+  min-height: 190px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(201,162,39,0.35) 0%, transparent 55%),
+    linear-gradient(135deg, #221B3A 0%, #14122A 60%, #0F0E1B 100%);
+  border: 1px solid var(--hairline);
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+}
+
+.wallet-card:hover {
+  transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-2px);
+  box-shadow: 0 24px 48px -20px rgba(201,162,39,0.25);
+}
+
+.wallet-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 26px);
+  pointer-events: none;
+}
+
+.wallet-top { display: flex; justify-content: space-between; align-items: flex-start; z-index: 1; }
+.wallet-label { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-100); }
+.wallet-chip {
+  width: 38px; height: 28px; border-radius: 6px;
+  background: linear-gradient(150deg, var(--brass) 0%, #7A6114 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+.wallet-balance { z-index: 1; }
+.wallet-balance .amount {
+  font-family: var(--font-mono);
+  font-size: 2.9rem;
+  color: var(--text-000);
+  letter-spacing: -0.02em;
+}
+.wallet-balance .currency { color: var(--brass); font-size: 1.6rem; margin-right: 4px; }
+
+.wallet-bottom { display: flex; justify-content: space-between; align-items: flex-end; z-index: 1; }
+.wallet-number { font-family: var(--font-mono); letter-spacing: 0.12em; color: var(--text-100); font-size: var(--step--1); }
+.wallet-meta { text-align: right; font-size: var(--step--1); color: var(--text-200); }
+.wallet-meta strong { color: var(--teal); font-family: var(--font-mono); }
+
+/* ---------- Risk badge ---------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge.high { color: var(--coral); background: rgba(225,87,63,0.12); }
+.badge.medium { color: var(--amber); background: rgba(224,169,62,0.12); }
+.badge.low { color: var(--teal); background: rgba(51,163,130,0.12); }
+
+/* ---------- Table (customer ledger) ---------- */
+.ledger-table { width: 100%; border-collapse: collapse; }
+.ledger-table th {
+  text-align: left; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-200); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--hairline);
+}
+.ledger-table td { padding: var(--space-3); border-bottom: 1px solid var(--hairline); font-size: var(--step--1); }
+.ledger-table tr:last-child td { border-bottom: none; }
+.ledger-table tbody tr { transition: background 0.15s ease; }
+.ledger-table tbody tr:hover { background: var(--panel-100); }
+
+.customer-cell { display: flex; align-items: center; gap: var(--space-3); }
+.customer-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--panel-100); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: var(--brass); }
+
+.risk-bar-track { width: 72px; height: 5px; border-radius: 4px; background: var(--hairline); overflow: hidden; }
+.risk-bar-fill { height: 100%; border-radius: 4px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--step--1); font-weight: 600;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--brass); color: var(--ink-000); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-ghost { background: transparent; border: 1px solid var(--hairline); color: var(--text-100); }
+.btn-ghost:hover { border-color: var(--brass-dim); color: var(--text-000); }
+
+/* ---------- Intervention timeline (receipt style) ---------- */
+.receipt-list { display: flex; flex-direction: column; }
+.receipt-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--hairline);
+  font-size: var(--step--1);
+}
+.receipt-row:last-child { border-bottom: none; }
+.receipt-desc { color: var(--text-100); }
+.receipt-desc strong { color: var(--text-000); font-weight: 600; }
+.receipt-amount { font-family: var(--font-mono); }
+.receipt-amount.debit { color: var(--coral); }
+.receipt-amount.credit { color: var(--teal); }
+
+/* ---------- SHAP driver bars ---------- */
+.shap-row { display: grid; grid-template-columns: 140px 1fr 60px; align-items: center; gap: var(--space-3); font-size: var(--step--1); padding: 6px 0; }
+.shap-track { position: relative; height: 8px; background: var(--hairline); border-radius: 4px; }
+.shap-fill { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.shap-fill.pos { background: var(--coral); left: 50%; }
+.shap-fill.neg { background: var(--teal); right: 50%; }
+.shap-value { font-family: var(--font-mono); text-align: right; }
+
+/* ---------- Empty state ---------- */
+.empty-state { text-align: center; padding: var(--space-7) var(--space-4); color: var(--text-200); }
+.empty-state h3 { color: var(--text-100); margin-bottom: var(--space-2); }

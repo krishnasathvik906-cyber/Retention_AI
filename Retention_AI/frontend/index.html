@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Intervention Wallet — Churn Retention Ledger</title>
+
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">IW</div>
+      <div>
+        <div class="brand-name">Intervention<br/>Wallet</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-group-label">Core Workflow</div>
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#">Dashboard</a></li>
+        <li><a class="nav-link" href="#">Customers <span class="nav-badge" id="nav-customer-count">—</span></a></li>
+        <li><a class="nav-link" href="#">Interventions <span class="nav-badge" id="nav-intervention-count">—</span></a></li>
+        <li><a class="nav-link" href="#">Wallet Ledger</a></li>
+      </ul>
+    </nav>
+
+    <nav>
+      <div class="nav-group-label">Analytics</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#">Business Impact</a></li>
+        <li><a class="nav-link" href="#">Model Insights</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar">RM</div>
+      <div>
+        <div style="font-size:var(--step--1)">Retention Manager</div>
+        <div style="font-size:0.75rem;color:var(--text-200)">Telecom Ops</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="main">
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard</h1>
+        <div class="page-subtitle">AI-scored churn risk, spend it against a live retention wallet.</div>
+      </div>
+      <button class="btn btn-primary">+ New intervention</button>
+    </div>
+
+    <!-- Signature wallet card -->
+    <div id="wallet-card-slot"></div>
+
+    <!-- KPI row -->
+    <div class="grid-kpi" id="kpi-row"></div>
+
+    <!-- Charts row -->
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Churn Risk Distribution</div>
+            <div class="panel-sub">Current portfolio breakdown</div>
+          </div>
+        </div>
+        <div style="height:220px"><canvas id="chart-donut"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Revenue at Risk by Tier</div>
+            <div class="panel-sub">Monthly exposure per segment</div>
+          </div>
+        </div>
+        <div style="height:220px"><canvas id="chart-bar"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Churn Risk Trend</div>
+            <div class="panel-sub">High &amp; medium risk over 6 weeks</div>
+          </div>
+        </div>
+        <div style="height:220px"><canvas id="chart-trend"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Customer ledger + SHAP explainability -->
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Customer Ledger</div>
+            <div class="panel-sub">Click a row to see why the model scored them</div>
+          </div>
+        </div>
+        <div id="ledger-table-slot"></div>
+      </div>
+      <div class="panel" id="shap-panel-slot">
+        <div class="empty-state">Select a customer to see SHAP drivers.</div>
+      </div>
+    </div>
+
+    <!-- Wallet transaction receipt -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Recent Interventions</div>
+          <div class="panel-sub">Debited/credited against the retention wallet</div>
+        </div>
+      </div>
+      <div id="receipt-list-slot"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/components/walletCard.js"></script>
+<script src="js/components/kpiCards.js"></script>
+<script src="js/components/ledgerTable.js"></script>
+<script src="js/components/shapPanel.js"></script>
+<script src="js/components/receiptList.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
